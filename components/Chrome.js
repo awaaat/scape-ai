@@ -16,12 +16,12 @@ export function Nav() {
   return (<><Announce /><header className="hd"><div className="hb"><Link href="/" className="logo" aria-label="Scape AI home"><Logo size={38} /></Link><NavMenus groups={groups} flat={flat} /></div></header></>);
 }
 export function Footer() {
-  return (<><StartStrip /><footer><div className="wrap fg">
+  return (<><StartStrip /><footer><nav aria-label="AI guides" style={{ padding: "18px 0 0" }}><div className="wrap" style={{ display: "flex", gap: 22, flexWrap: "wrap" }}><Link href="/guides">AI guides</Link><Link href="/guides/how-much-does-an-ai-chatbot-cost">Chatbot cost</Link><Link href="/guides/rag-vs-fine-tuning-which-do-you-need">RAG vs fine-tuning</Link><Link href="/guides/how-to-evaluate-an-llm-before-production">LLM evaluation</Link></div></nav><div className="wrap fg">
     <div><div className="logo" style={{color:'#fff'}}><Logo size={46} /></div><p style={{marginTop:12,maxWidth:300}}>AI systems for businesses, enterprises and individuals: strategy, implementation, evaluation, data and talent.</p></div>
-    <div><b>AI Stack</b>{services.map(s=><Link key={s.slug} href={`/services/${s.slug}`}>{s.name}</Link>)}</div>
+    <div><Link href="/services"><b>AI Stack</b></Link>{services.map(s=><Link key={s.slug} href={`/services/${s.slug}`}>{s.name}</Link>)}</div>
     <div><b>Solutions</b>{solutions.slice(0, 8).map(x=><Link key={x.slug} href={`/solutions/${x.slug}`}>{x.title.replace(' Services','').replace(' Company','')}</Link>)}<Link href="/solutions">All solutions →</Link></div>
-    <div><b>Industries</b>{industries.map(s=><Link key={s.slug} href={`/industries/${s.slug}`}>{s.name}</Link>)}</div>
-    <div><b>Who we serve</b>{audiences.map(s=><Link key={s.slug} href={`/for/${s.slug}`}>{s.name}</Link>)}<Link href="/contact">Contact</Link></div>
+    <div><Link href="/industries"><b>Industries</b></Link>{industries.map(s=><Link key={s.slug} href={`/industries/${s.slug}`}>{s.name}</Link>)}</div>
+    <div><Link href="/for"><b>Who we serve</b></Link>{audiences.map(s=><Link key={s.slug} href={`/for/${s.slug}`}>{s.name}</Link>)}<Link href="/contact">Contact</Link></div>
   </div><div className="wrap fl"><span>© {new Date().getFullYear()} Scape AI, a division of Scape Data Solutions.</span><nav><Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/cookies">Cookies</Link><Link href="/sitemap">Site map</Link></nav></div></footer></>);
 }
 export const Crumb = ({ items }) => <div className="crumb">{items.map((i,n)=><span key={n}>{i.href?<Link href={i.href}>{i.t}</Link>:i.t}{n<items.length-1?' / ':''}</span>)}</div>;

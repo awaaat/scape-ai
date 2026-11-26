@@ -7,7 +7,7 @@ import { services, audiences, bySlug, faqFor } from '@/lib/data';
 import { HeroPanel, HeroCenter, HeroType, HeroFrame, Sec, Head, Split, Rows, Cols, Bento, Statement, Actions, Btn } from '@/components/Blocks';
 export const generateStaticParams = () => services.flatMap(s => audiences.map(a => ({ slug: s.slug, aud: a.slug })));
 export async function generateMetadata({ params }) { const { slug, aud } = await params; const s = bySlug(services, slug), a = bySlug(audiences, aud); if (!s || !a) return {};
-  return withOG({ title: `${s.name} for ${a.name}`, description: `${s.desc} Built for ${a.name.toLowerCase()}.`, alternates: { canonical: `/services/${slug}/for/${aud}` } }); }
+  return withOG({ title: `${s.name} for ${a.name}`, description: `${s.desc} Built for ${a.name.toLowerCase()}.`, alternates: { canonical: `/services/${slug}` }, robots: { index: false, follow: true } }); }
 export default async function Combo({ params }) {
   const { slug, aud } = await params; const s = bySlug(services, slug), a = bySlug(audiences, aud); if (!s || !a) notFound();
   const si = services.findIndex(x => x.slug === s.slug), ai = audiences.findIndex(x => x.slug === a.slug), vi = si + ai * 2;

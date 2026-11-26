@@ -5,6 +5,7 @@ import { pageVideo } from '@/lib/media';
 import { notFound } from 'next/navigation';
 import { DemoStage } from '@/components/DemoWindow';
 import { Faq } from '@/components/Chrome';
+import SolutionLeadForm from '@/components/SolutionLeadForm';
 import { EvalLab, RagViz } from '@/components/Labs';
 import { AssistantDemo, TrainingPlayground, BenchmarkConsole, ExtractDemo } from '@/components/Demos';
 import { LD, breadcrumbLd, serviceLd } from '@/lib/seo';
@@ -21,7 +22,7 @@ export default async function Solution({ params }) {
   const vi = solutions.findIndex(x => x.slug === s.slug), h = vi % 4, b = Math.floor(vi / 4) % 3;
   const svc = services.find(x => x.slug === s.service), more = solutions.filter(x => x.slug !== s.slug).slice(0, 4);
   const common = { crumb: [{ t: 'Home', href: '/' }, { t: 'Solutions', href: '/solutions' }, { t: s.title }], title: s.h1, lead: s.intro,
-    actions: <Actions><Btn p href="/contact">Get a scoped quote</Btn>{svc && <Btn href={`/services/${svc.slug}`}>{svc.name}</Btn>}</Actions> };
+    actions: <Actions><Btn p href="#get-plan">Get a scoped quote</Btn>{svc && <Btn href={`/services/${svc.slug}`}>{svc.name}</Btn>}</Actions> };
   const hero = [
     <HeroPanel key="h" {...common} video={pageVideo(vi)} label="Also covers" rows={s.more.map(m => [cap(m)])} />,
     <HeroCenter key="h" {...common} video={pageVideo(vi)} stats={[['Tier', s.tier], ['Live demo', s.demo ? 'Below' : 'On request'], ['Scoped in', '24 hours']]} />,
@@ -30,6 +31,7 @@ export default async function Solution({ params }) {
   ][h];
   const demo = s.demo ? <DemoStage kind={s.demo} video={pageVideo(vi + 5)}>{DEMOS[s.demo]}</DemoStage> : null;
   const rel = more.map(x => [x.title, x.tier, `/solutions/${x.slug}`]);
+  const proof = s.proof && s.proof.length ? <Sec><Head k="Results" title={`What ${s.title} delivers`} /><div style={{ marginTop: 36 }}><Cols n={Math.min(s.proof.length, 4)} items={s.proof} /></div></Sec> : null;
   const dlv = <Interlude compact video={pageVideo(vi + 3)} eyebrow="Delivery" title="Measured before it ships. Yours after it does." text="Quality and safety are tested before launch, then the code, data and documentation transfer to you."><Btn p href="/contact">Get a scoped quote</Btn></Interlude>;
   return (<div className="xp">
     <LD data={[breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Solutions', path: '/solutions' }, { name: s.title, path: `/solutions/${s.slug}` }]), serviceLd({ name: s.title, description: s.desc, path: `/solutions/${s.slug}` })]} />
@@ -57,6 +59,17 @@ export default async function Solution({ params }) {
       <Split flip k="Questions" title="Before you ask"><Faq list={s.faq} /></Split>
       <Sec><Head k="Related" title="Related solutions" /><div style={{ marginTop: 32 }}><Strip items={rel} /></div></Sec>
     </>}
+    {proof}
+    <Sec id="get-plan" alt>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 56, alignItems: 'flex-start' }}>
+        <div style={{ flex: '1 1 340px', minWidth: 0 }}>
+          <div className="eyebrow">Get a written plan</div>
+          <h2>{s.title}: scope, timeline and cost</h2>
+          <p className="sub">Describe the problem. An engineer replies within 24 hours with a written scope, milestones and cost. Free, no payment up front, NDA on request.</p>
+        </div>
+        <SolutionLeadForm slug={s.slug} title={s.title} />
+      </div>
+    </Sec>
     <VCta video={pageVideo(vi + 9)} title="Tell us the problem. Get a written plan in 24 hours." text="Scope, timeline and cost, free, with an NDA on request." />
   </div>);
 }

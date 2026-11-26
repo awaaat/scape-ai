@@ -39,7 +39,7 @@ export default function Root({ children }) {
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA}`} strategy="afterInteractive" />
       <Script id="ga4" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});gtag('js',new Date());gtag('config','${GA}',{anonymize_ip:true});` }} /></>}
     <LD data={SCHEMA} />
-    <noscript><div style={{ padding: 40, textAlign: 'center', fontFamily: 'Arial, sans-serif', background: '#fff', color: '#000' }}><h1>Scape AI</h1><p>AI systems for businesses, enterprises and individuals.</p><p>For the best experience, please enable JavaScript.</p>
+    <noscript><div style={{ padding: 40, textAlign: 'center', fontFamily: 'Arial, sans-serif', background: '#fff', color: '#000' }}><p style={{ fontSize: 28, fontWeight: 700, margin: 0 }}>Scape AI</p><p>AI systems for businesses, enterprises and individuals.</p><p>For the best experience, please enable JavaScript.</p>
       <nav><a href="/">Home</a> | <a href="/solutions">Solutions</a> | <a href="/services/ai-evaluation">AI Evaluation</a> | <a href="/lab">AI Lab</a> | <a href="/contact">Contact</a></nav></div></noscript>
     <SiteBg /><GlobalFx /><VideoPauser /><Nav />{children}<Footer /><Cookie /><ProjectFlow />
   </body></html>);
