@@ -227,7 +227,8 @@ export function makeRelay({ site, backend }) {
   return async (args) => {
     try {
       return await handle(args);
-    } catch {
+    } catch (err) {
+      console.error("order-relay failed:", err?.message || err);
       return { status: 503, body: { error: "We couldn't save your order. Please try again or email info@scapedatasolutions.com" } };
     }
   };
