@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { services } from '@/lib/data';
-import { startOrder, getOrder, saveOrder, submitOrder, loadToken, saveToken, clearToken, attribution, beacon } from '@/lib/ordersApi';
+import { startOrder, getOrder, saveOrder, submitOrder, loadToken, saveToken, clearToken, attribution, beacon, warmBackend } from '@/lib/ordersApi';
 import { track } from '@/lib/track';
 
 const EV = 'scape:start';
@@ -20,6 +20,7 @@ const seen = { get: (k) => { try { return sessionStorage.getItem('op_' + k) === 
 
 export default function ProjectFlow() {
   const [open, setOpen] = useState(false), [step, setStep] = useState(1), [d, setD] = useState(blank), [busy, setBusy] = useState(false), [banner, setBanner] = useState(''), [resumed, setResumed] = useState(false), [result, setResult] = useState(null), [tok, setTok] = useState(''), [touched, setTouched] = useState({});
+  useEffect(() => { if (open) warmBackend(); }, [open]);
   const path = usePathname(); const body = useRef(null), tokenRef = useRef(''), medRef = useRef('site'), inflight = useRef(null), offline = useRef(false);
   const set = (k, v) => setD(x => ({ ...x, [k]: v }));
 
